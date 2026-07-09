@@ -55,7 +55,7 @@
                 "autoReveal": false
               },
               "icon": "lucide-folder-closed",
-              "title": "Files"
+              "title": "Explorador de archivos"
             }
           },
           {
@@ -185,17 +185,21 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "switcher:Open quick switcher": false,
-      "graph:Open graph view": false,
-      "canvas:Create new canvas": false,
-      "daily-notes:Open today's daily note": false,
-      "templates:Insert template": false,
-      "command-palette:Open command palette": false,
-      "bases:Create new base": false
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
     }
   },
   "active": "d7e108618d6d7092",
   "lastOpenFiles": [
+    "Welcome.md",
+    "Inbox.md",
+    "AWS/Costos AWS.md",
+    "Lenguajes/C.md",
     "Inbox.md.tmp.1141397.c089526ae6f1",
     "AWS/Lambda.md",
     "AWS/Lambda.md.tmp.1141397.9f3970843ef9",
@@ -207,8 +211,6 @@
     "AWS/ACL.md.tmp.1141397.603a2cdd0141",
     "AWS/Routing Tables.md",
     "AWS/Routing Tables.md.tmp.1141397.63ef0dacc3ca",
-    "Inbox.md",
-    "AWS/Costos AWS.md",
     "AWS/Well-Architected Framework.md",
     "AWS/Responsabilidad Compartida.md",
     "AWS/Modelos de Servicio.md",
@@ -223,7 +225,6 @@
     "Inbox.md.tmp.843240.0fd582e84fff",
     "AWS/Amazon VPC.md.tmp.843240.a303b9c54c71",
     "Plataformas/Vercel.md.tmp.843240.6e7262929516",
-    "Plataformas",
     "create a link.md",
     "Untitled.canvas",
     "Programacion/Funciones Privadas.md",
@@ -231,7 +232,6 @@
     "Lenguajes/Java.md",
     "Lenguajes/Python.md",
     "Lenguajes/JavaScript.md",
-    "Lenguajes/Go.md",
-    "Lenguajes/C.md"
+    "Lenguajes/Go.md"
   ]
 }
