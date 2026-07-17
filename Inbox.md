@@ -85,3 +85,95 @@ App/
 
 Lib/
 - Es basicamente el cerebro del programa, lo que hace es consultar los datos de las apis externas, las transforma para que estas puedan hablar un mismo idioma y crea los endpoints, luego en, luego en data son los datos estaticos quer sirven para tenerlos disponibles en todo momento, luego en services es basicamente las reglas del negocio negocio, con el endpint resuelve lo que tiene que ahcer el programa, con esto transformalo agrupalo devuelvelo de cierta forma etc, y luego los utils que son helpers, luego hay cosas como types que son el diccionario que vamos a hablar en nuestro programa
+
+
+CHEETSHEET programacion 
+
+Normalmente para cosas comunes como contar letras, ordenar, etc la libreria estandar de python o de los lenguajes ya tienen funciones por default para este tipo de escenarios comunes: por ejemplo en **python** 
+
+```
+contar ocurrencias de cosas      → dict con if in/else, o collections.Counter(lista)
+los N más frecuentes             → Counter(lista).most_common(N)
+top N por algún criterio         → lista.sort(key=..., reverse=True) y luego lista[:N]
+ordenar tuplas/dicts por campo   → lista.sort(key=lambda par: par[1])
+ordenar de mayor a menor         → agregar reverse=True
+pares (llave, valor) de un dict  → dict.items()  (devuelve tuplas → posición 0=llave, 1=valor)
+limpiar puntuación de una palabra→ palabra.strip(",.?!")  (solo quita de los EXTREMOS)
+pasar todo a minúsculas          → s.lower()
+separar string en palabras       → s.split()  (ya quita los espacios)
+valor de dict con default        → dict.get(llave, default)  # pendiente de usar en D2
+```
+
+
+---
+
+## Trampas que ya me mordieron (⚠️ revisar antes de entregar código)
+
+```
+=+ NO incrementa (asigna). Incrementar es +=
+métodos de string devuelven un string NUEVO → capturar: x = i.strip(",.?")
+   (los strings son inmutables, NUNCA se modifican in-place)
+lista.sort() MUTA la lista y devuelve None → NO capturar: va sola en su línea
+sorted(lista) devuelve lista NUEVA → SÍ capturar
+   Regla general: ¿muta o devuelve? Saberlo ANTES de escribir la línea.
+acceder a posición es con corchetes: par[0], par[1] — nunca par:0
+lambda se escribe con b: lambda (lamda = SyntaxError)
+no arrastrar piezas del problema anterior ([:3] era del top 3, no siempre aplica)
+```
+
+---
+
+## Conceptos
+
+**lambda** = función anónima de UNA expresión, para pasarla como argumento a otra función.
+
+python
+
+```python
+estudiantes.sort(key=lambda par: par[1])
+# equivale a:
+def criterio(par): return par[1]
+estudiantes.sort(key=criterio)
+```
+
+- Cuándo lambda: una expresión, un solo uso, se pasa como argumento.
+- Cuándo def: varias líneas, se reutiliza, o merece nombre.
+- El mismo concepto en otros lenguajes:
+    - JavaScript: arrow function → `par => par[1]`
+    - Rust: closure → `|par| par.1`
+
+**cómo funciona key en sort/sorted**: sort recorre la lista por mí, le pasa cada elemento a mi función key, y usa lo que ella DEVUELVE como criterio de comparación. Reacomoda los elementos completos, no los transforma.
+
+**leer la forma de los datos ANTES de codear**:
+
+```
+[...]  → lista
+(...)  → tupla
+{a: b} → diccionario
+{a, b} → set
+[(..),(..)] → lista de tuplas  (lo que devuelve dict.items())
+```
+
+
+---
+
+## Historial de problemas
+
+- **D1 contador de palabras** (dic → sort con key → top 3). Bugs: =+, retorno de strip tirado, retorno de sort capturado. Versión pro: Counter + most_common.
+
+Estoy Creando algo o llamando/accediendo a algo??
+
+( ) 
+
+1. Crean tuplas
+
+2. sirve como boton de encendido de los metodos o funciones, le podemos pasar parametros y aunnque no les pasemos nada sirve para que arranque
+
+[ ] 
+1. Crean lista
+2. Sirven para acceder a CUALQUIER cosa indexable, para acceder a algo en especifico o asi accedo no es el el boton es la puerta, no son parametros lo que se le pasa, se pasa un indice o una llave.
+
+{ }
+
+1. Crean diccionarios
+2. Crean Sets
